@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Laws | CyberTrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">🛡</span>
+        <span>Cyber<span>Trace</span></span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/fraud">Fraud Types</a>
+        <a href="/laws">Cyber Laws</a>
+        <a href="/safety">Safety</a>
+    </nav>
+
+    <a href="/analyze" class="nav-button">Analyze Fraud</a>
+</header>
+
+
+<!-- Cyber Laws -->
+<section id="laws" class="section law-section">
+
+    <div class="section-heading">
+        <span>CYBER LAW & LEGAL AWARENESS</span>
+
+        <h2>
+            Understand the legal side of
+            digital payment fraud.
+        </h2>
+
+        <p>
+            CyberTrace provides educational information about
+            applicable Indian cyber-law and digital-payment regulations.
+        </p>
+    </div>
+
+
+    <div class="law-cards">
+
+        <!-- Information Technology Act -->
+        <div class="law-card" onclick="showLawInfo('it')">
+            <span>⚖️</span>
+            <h3>Information Technology Act</h3>
+            <p>
+                Relevant provisions can be studied in relation to
+                cyber offences and electronic records.
+            </p>
+        </div>
+
+
+        <!-- Digital Payment Security -->
+        <div class="law-card" onclick="showLawInfo('security')">
+            <span>🔐</span>
+            <h3>Digital Payment Security</h3>
+            <p>
+                Learn important practices for protecting UPI payments
+                and avoiding suspicious payment requests.
+            </p>
+        </div>
+
+
+        <!-- Incident Reporting -->
+        <div class="law-card" onclick="showLawInfo('reporting')">
+            <span>📋</span>
+            <h3>Incident Reporting</h3>
+            <p>
+                Learn why quick reporting and preserving transaction
+                details and digital evidence are important.
+            </p>
+        </div>
+
+    </div>
+
+    <div id="law-info"></div>
+
+</section>
+
+
+<script>
+
+function showLawInfo(type) {
+
+    let title = "";
+    let content = "";
+
+    if (type === "it") {
+
+        title = "⚖️ Information Technology Act";
+
+        content = `
+            <h3>About the IT Act</h3>
+
+            <p>
+                The Information Technology Act, 2000 is an important
+                cyber law in India. It provides a legal framework for
+                electronic records, digital transactions and certain
+                cyber offences.
+            </p>
+
+            <h3>⚖️ What is Cyber Law?</h3>
+
+            <p>
+                Cyber Law refers to laws and legal rules that deal with
+                computers, the internet, electronic records, digital
+                communication, online transactions and cybercrime.
+            </p>
+
+            <h3>📋 Relevance to CyberTrace</h3>
+
+            <ul>
+                <li>Provides legal recognition to electronic records.</li>
+                <li>Supports the legal framework for electronic transactions.</li>
+                <li>Addresses certain cyber offences and misuse of computer resources.</li>
+                <li>Digital payment fraud can involve electronic records and digital evidence.</li>
+                <li>Transaction details and other digital evidence can be important when reporting an incident.</li>
+            </ul>
+
+            <h3>🔐 Cyber Law & UPI Fraud</h3>
+
+            <p>
+                Cyber law is relevant to UPI and digital-payment fraud because
+                fraudulent online activities may involve electronic records,
+                digital transactions and other forms of digital evidence.
+            </p>
+
+            <h3>🛡️ Safety & Legal Awareness</h3>
+
+            <ul>
+                <li>Keep transaction records and screenshots safe.</li>
+                <li>Never share your UPI PIN or OTP.</li>
+                <li>Report suspected digital-payment fraud through appropriate channels.</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "security") {
+
+        title = "🔐 Digital Payment Security";
+
+        content = `
+            <h3>Safe Digital Payments</h3>
+
+            <p>
+                Digital payment security means protecting UPI and other
+                online payment transactions from fraud, misuse and
+                unauthorized access.
+            </p>
+
+            <h3>🛡️ Important Security Practices</h3>
+
+            <ul>
+                <li>Never share your UPI PIN or OTP with anyone.</li>
+                <li>Verify the receiver's name before making a payment.</li>
+                <li>Do not approve unknown or unexpected payment requests.</li>
+                <li>Use only trusted and official payment applications.</li>
+                <li>Do not click suspicious links received through messages.</li>
+            </ul>
+
+            <h3>⚠️ Protection Against UPI Fraud</h3>
+
+            <p>
+                Users should carefully verify payment requests, QR codes
+                and transaction details before approving any digital payment.
+            </p>
+
+            <h3>📋 Relevance to CyberTrace</h3>
+
+            <p>
+                CyberTrace helps users understand common digital-payment
+                risks and follow safer practices while using UPI services.
+            </p>
+        `;
+    }
+
+    else if (type === "reporting") {
+
+        title = "📋 Incident Reporting";
+
+        content = `
+            <h3>Why Reporting Matters</h3>
+
+            <p>
+                Reporting a suspected digital-payment fraud incident
+                helps preserve important information and supports the
+                appropriate response to the incident.
+            </p>
+
+            <h3>📌 What to Preserve</h3>
+
+            <ul>
+                <li>Transaction details and reference numbers.</li>
+                <li>Screenshots of suspicious messages or transactions.</li>
+                <li>Relevant phone numbers, links or other available evidence.</li>
+                <li>Details of the payment or suspicious request.</li>
+            </ul>
+
+            <h3>⚖️ Cyber Law Relevance</h3>
+
+            <p>
+                Digital-payment fraud may involve electronic records,
+                digital transactions and other digital evidence. Preserving
+                such information can be important when reporting an incident.
+            </p>
+
+            <h3>🛡️ Reporting Safety</h3>
+
+            <ul>
+                <li>Report suspected fraud through appropriate official channels.</li>
+                <li>Keep transaction records and evidence safe.</li>
+                <li>Do not delete important messages or transaction details.</li>
+            </ul>
+
+            <h3>🔐 Relevance to CyberTrace</h3>
+
+            <p>
+                CyberTrace creates awareness about digital-payment fraud,
+                evidence preservation and the importance of appropriate
+                incident reporting.
+            </p>
+        `;
+    }
+
+    const lawInfo = document.getElementById("law-info");
+
+    if (lawInfo) {
+
+        lawInfo.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        lawInfo.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+</script>
+
+</body>
+</html>

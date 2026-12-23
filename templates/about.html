@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | CyberTrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">🛡</span>
+        <span>Cyber<span>Trace</span></span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/fraud">Fraud Types</a>
+        <a href="/laws">Cyber Laws</a>
+        <a href="/safety">Safety</a>
+    </nav>
+
+    <a href="/analyze" class="nav-button">Analyze Fraud</a>
+</header>
+<!-- About -->
+    <section id="about" class="section">
+
+    <div class="section-heading">
+
+        <span>ABOUT CYBERTRACE</span>
+
+        <h2>Understand the threat before it becomes a loss.</h2>
+
+        <p>
+            CyberTrace combines UPI fraud awareness, incident analysis,
+            cyber-law information and security recommendations in one
+            platform.
+        </p>
+
+    </div>
+
+
+    <div class="feature-cards">
+
+        <!-- Fraud Analysis -->
+        <div class="feature-card clickable-card"
+             onclick="showAboutInfo('fraud')">
+
+            <div class="feature-icon">🔍</div>
+            <h3>Fraud Analysis</h3>
+
+            <p>
+                Analyze suspicious UPI incidents and identify important
+                fraud indicators.
+            </p>
+
+            <span class="learn-more">
+                Click to Learn More →
+            </span>
+
+        </div>
+
+
+        <!-- Cyber Laws -->
+        <div class="feature-card clickable-card"
+             onclick="showAboutInfo('laws')">
+
+            <div class="feature-icon">⚖️</div>
+
+            <h3>Cyber Laws</h3>
+
+            <p>
+                Understand the legal relevance of digital payment fraud
+                and cybercrime.
+            </p>
+
+            <span class="learn-more">
+                Click to Learn More →
+            </span>
+
+        </div>
+
+
+        <!-- Protection -->
+        <div class="feature-card clickable-card"
+             onclick="showAboutInfo('protection')">
+
+            <div class="feature-icon">🛡️</div>
+
+            <h3>Protection</h3>
+
+            <p>
+                Learn practical security measures for safer digital
+                payments.
+            </p>
+
+            <span class="learn-more">
+                Click to Learn More →
+            </span>
+
+        </div>
+
+    </div>
+    <div id="about-info"></div>
+
+
+    <!-- Information will appear here after clicking -->
+
+    <div id="aboutInfo" class="about-info-box"></div>
+
+</section>
+<script>
+function showAboutInfo(type) {
+
+    let title = "";
+    let content = "";
+
+    if (type === "fraud") {
+        title = "🔍 Fraud Analysis";
+        content = `
+            <h3>Fraud Analysis</h3>
+            <p>CyberTrace analyzes common UPI and digital payment fraud patterns and helps identify suspicious indicators.</p>
+
+            <h3>⚠️ Common Indicators</h3>
+            <ul>
+                <li>Unexpected payment requests</li>
+                <li>Suspicious QR codes or links</li>
+                <li>Unverified receiver details</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "laws") {
+        title = "⚖️ Cyber Laws";
+        content = `
+            <h3>Cyber Laws</h3>
+            <p>Cyber laws provide a legal framework for dealing with cybercrime and digital payment fraud.</p>
+
+            <h3>📋 Legal Relevance</h3>
+            <ul>
+                <li>Preserve transaction details and screenshots</li>
+                <li>Report suspected cyber fraud through appropriate channels</li>
+                <li>Protect digital and financial information</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "protection") {
+        title = "🛡️ Protection";
+        content = `
+            <h3>Protection Measures</h3>
+            <p>Simple security practices can help users stay safer while making digital payments.</p>
+
+            <h3>🔐 Safety Tips</h3>
+            <ul>
+                <li>Never share OTP or UPI PIN</li>
+                <li>Verify the receiver before making a payment</li>
+                <li>Do not open suspicious links</li>
+                <li>Use official customer-care channels</li>
+            </ul>
+        `;
+    }
+
+    const infoBox = document.getElementById("about-info");
+
+    if (infoBox) {
+        infoBox.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        infoBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+</script>
+</body>
+</html>

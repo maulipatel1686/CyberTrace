@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Types | CyberTrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">🛡</span>
+        <span>Cyber<span>Trace</span></span>
+    </div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/fraud">Fraud Types</a>
+        <a href="/laws">Cyber Laws</a>
+        <a href="/safety">Safety</a>
+    </nav>
+    <a href="/analyze" class="nav-button">Analyze Fraud</a>
+</header>
+<section id="frauds" class="section dark-section">
+
+        <div class="section-heading">
+            <span>COMMON UPI THREATS</span>
+            <h2>Know the most common fraud techniques.</h2>
+        </div>
+
+        <div class="fraud-grid">
+
+    <!-- 01 Fake QR Code -->
+    <div class="fraud-card">
+        <div class="fraud-number">01</div>
+        <div class="fraud-icon">▣</div>
+
+        <h3>Fake QR Code</h3>
+
+        <p>
+            Fraudsters may use deceptive QR codes to trick users into
+            making an unintended payment.
+        </p>
+
+       <a href="javascript:void(0)" onclick="showFraudInfo('qr')">
+    Analyze →
+</a>
+
+<div id="fraud-result-qr"></div>
+
+</div>
+
+    <!-- 02 Payment Request -->
+    <div class="fraud-card">
+        <div class="fraud-number">02</div>
+        <div class="fraud-icon">💸</div>
+
+        <h3>Payment Request</h3>
+
+        <p>
+            Unexpected collect or payment requests can be used to
+            deceive users.
+        </p>
+
+          
+    <a href="javascript:void(0)" onclick="showFraudInfo('payment')">
+    Analyze →
+</a>
+
+<div id="fraud-result-payment"></div>
+
+</div>
+
+
+    <!-- 03 Phishing Link -->
+    <div class="fraud-card">
+        <div class="fraud-number">03</div>
+        <div class="fraud-icon">🔗</div>
+
+        <h3>Phishing Link</h3>
+
+        <p>
+            Suspicious links may attempt to obtain sensitive account
+            or payment information.
+        </p>
+
+        <a href="javascript:void(0)" onclick="showFraudInfo('phishing')">
+    Analyze →
+</a>
+
+<div id="fraud-result-phishing"></div>
+
+</div>
+
+    <!-- 04 Fake Customer Care -->
+    <div class="fraud-card">
+        <div class="fraud-number">04</div>
+        <div class="fraud-icon">☎</div>
+
+        <h3>Fake Customer Care</h3>
+
+        <p>
+            Criminals may impersonate customer-support representatives
+            to gain trust.
+        </p>
+
+       <a href="javascript:void(0)" onclick="showFraudInfo('customer')">
+    Analyze →
+</a>
+
+<div id="fraud-result-customer"></div>
+
+</div>
+    
+
+        <!-- 05 Fake Cashback -->
+<div class="fraud-card">
+    <div class="fraud-number">05</div>
+    <div class="fraud-icon">🎁</div>
+
+    <h3>Fake Cashback</h3>
+
+    <p>
+        Fake rewards, cashback or prize messages may be used to
+        encourage unsafe actions.
+    </p>
+
+    <a href="javascript:void(0)" onclick="showFraudInfo('cashback')">
+        Analyze →
+    </a>
+
+    <div id="fraud-result-cashback"></div>
+
+</div>
+
+</div>
+    </section>
+<script>
+function showFraudInfo(type) {
+
+    let title = "";
+    let content = "";
+
+    if (type === "qr") {
+        title = "▣ Fake QR Code";
+        content = `
+            <h3>How Fake QR Fraud Works</h3>
+            <p>Fraudsters may use deceptive QR codes to trick users into making an unintended payment.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>QR code comes from an unknown source</li>
+                <li>Receiver name is not verified</li>
+                <li>User is pressured to scan quickly</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Verify the receiver name before payment</li>
+                <li>Do not scan unknown QR codes</li>
+                <li>Never enter UPI PIN to receive money</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "payment") {
+        title = "💸 Fake Payment Request";
+        content = `
+            <h3>How Payment Request Fraud Works</h3>
+            <p>Fraudsters may send unexpected payment or collect requests to trick users into approving a transaction.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unexpected payment request</li>
+                <li>Pressure to approve immediately</li>
+                <li>Receiver identity is not verified</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Do not approve unknown payment requests</li>
+                <li>Verify the receiver before paying</li>
+                <li>Never share UPI PIN or OTP</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "phishing") {
+        title = "🔗 Phishing Link";
+        content = `
+            <h3>How Phishing Link Fraud Works</h3>
+            <p>Fraudsters may send links that imitate trusted websites or services to obtain sensitive information.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unknown or suspicious website address</li>
+                <li>Urgent message asking you to click</li>
+                <li>Request for login, OTP or payment information</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Do not open suspicious links</li>
+                <li>Check the website address carefully</li>
+                <li>Never share OTP, password or UPI PIN</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "customer") {
+        title = "☎ Fake Customer Care";
+        content = `
+            <h3>How Fake Customer Care Fraud Works</h3>
+            <p>Fraudsters may impersonate customer-support representatives to gain the user's trust.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unknown person claims to be customer support</li>
+                <li>Request for OTP, PIN or account details</li>
+                <li>Request to install remote-access software</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Use customer-care details from the official app or website</li>
+                <li>Never share OTP or UPI PIN</li>
+                <li>Do not install unknown remote-access applications</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "cashback") {
+        title = "🎁 Fake Cashback";
+        content = `
+            <h3>How Fake Cashback Fraud Works</h3>
+            <p>Fraudsters may send fake cashback, reward or prize messages to encourage unsafe actions.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unexpected cashback or reward message</li>
+                <li>Suspicious link to claim a reward</li>
+                <li>Request to pay money to receive cashback</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Verify offers through the official payment app</li>
+                <li>Do not pay money to receive cashback</li>
+                <li>Never share OTP or UPI PIN</li>
+            </ul>
+        `;
+    }
+
+    const resultBox = document.getElementById("fraud-result-" + type);
+
+    if (resultBox) {
+        resultBox.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        resultBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+</script>
+</body>
+</html>

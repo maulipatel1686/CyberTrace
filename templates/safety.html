@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safety | CyberTrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">🛡</span>
+        <span>Cyber<span>Trace</span></span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/fraud">Fraud Types</a>
+        <a href="/laws">Cyber Laws</a>
+        <a href="/safety">Safety</a>
+    </nav>
+
+    <a href="/analyze" class="nav-button">Analyze Fraud</a>
+</header>
+
+
+<!-- Safety Section -->
+<section id="safety" class="section dark-section">
+
+    <div class="section-heading">
+        <span>UPI SECURITY & AWARENESS</span>
+
+        <h2>Stay Safe from Digital Payment Fraud.</h2>
+
+        <p>
+            Learn important safety practices to protect your
+            UPI transactions and personal information.
+        </p>
+    </div>
+
+
+    <div class="fraud-grid">
+
+        <!-- 01 UPI PIN Safety -->
+        <div class="fraud-card" onclick="showSafetyInfo('pin')">
+            <div class="fraud-number">01</div>
+            <div class="fraud-icon">🔐</div>
+            <h3>UPI PIN Safety</h3>
+            <p>Learn how to protect your UPI PIN and payment credentials.</p>
+        </div>
+
+
+        <!-- 02 QR Code Safety -->
+        <div class="fraud-card" onclick="showSafetyInfo('qr')">
+            <div class="fraud-number">02</div>
+            <div class="fraud-icon">▣</div>
+            <h3>QR Code Safety</h3>
+            <p>Understand safe practices before scanning a QR code.</p>
+        </div>
+
+
+        <!-- 03 Link Safety -->
+        <div class="fraud-card" onclick="showSafetyInfo('link')">
+            <div class="fraud-number">03</div>
+            <div class="fraud-icon">🔗</div>
+            <h3>Link Safety</h3>
+            <p>Identify suspicious links and protect your information.</p>
+        </div>
+
+
+        <!-- 04 Payment Verification -->
+        <div class="fraud-card" onclick="showSafetyInfo('payment')">
+            <div class="fraud-number">04</div>
+            <div class="fraud-icon">💳</div>
+            <h3>Payment Verification</h3>
+            <p>Verify payment details before approving a transaction.</p>
+        </div>
+
+
+        <!-- 05 Fraud Reporting -->
+        <div class="fraud-card" onclick="showSafetyInfo('report')">
+            <div class="fraud-number">05</div>
+            <div class="fraud-icon">📞</div>
+            <h3>Fraud Reporting</h3>
+            <p>Learn what to do and where to report suspected fraud.</p>
+        </div>
+
+    </div>
+
+    <div id="safety-info"></div>
+
+</section>
+
+
+<script>
+
+function showSafetyInfo(type) {
+
+    let title = "";
+    let content = "";
+
+    if (type === "pin") {
+
+        title = "🔐 UPI PIN Safety";
+
+        content = `
+            <h3>Why UPI PIN Safety Matters</h3>
+
+            <p>
+                A UPI PIN is used to authorize payments.
+                Keeping it confidential helps protect your
+                bank account from unauthorized transactions.
+            </p>
+
+            <h3>⚠️ Important Safety Rules</h3>
+
+            <ul>
+                <li>Never share your UPI PIN with anyone.</li>
+                <li>Never share your OTP or banking password.</li>
+                <li>Do not enter your PIN to receive money.</li>
+                <li>Avoid entering your PIN on unknown applications.</li>
+            </ul>
+
+            <h3>🛡️ Protection</h3>
+
+            <p>
+                Use trusted payment applications and keep your
+                PIN private. Contact your bank if you notice
+                an unauthorized transaction.
+            </p>
+        `;
+    }
+
+    else if (type === "qr") {
+
+        title = "▣ QR Code Safety";
+
+        content = `
+            <h3>Safe QR Code Usage</h3>
+
+            <p>
+                QR codes can make digital payments easier,
+                but unknown or altered QR codes may lead to
+                unintended transactions.
+            </p>
+
+            <h3>⚠️ Warning Signs</h3>
+
+            <ul>
+                <li>QR codes received from unknown sources.</li>
+                <li>Unexpected requests to scan a QR code.</li>
+                <li>Receiver name does not match the intended person.</li>
+            </ul>
+
+            <h3>🛡️ Protection</h3>
+
+            <ul>
+                <li>Verify the receiver's name before paying.</li>
+                <li>Check the amount before confirming.</li>
+                <li>Do not scan suspicious QR codes.</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "link") {
+
+        title = "🔗 Link Safety";
+
+        content = `
+            <h3>Understanding Suspicious Links</h3>
+
+            <p>
+                Fraudsters may send fake links that look like
+                official websites to collect personal or
+                financial information.
+            </p>
+
+            <h3>⚠️ Warning Signs</h3>
+
+            <ul>
+                <li>Unknown links received through SMS or email.</li>
+                <li>Messages creating urgency or fear.</li>
+                <li>Websites asking for OTP, PIN or passwords.</li>
+            </ul>
+
+            <h3>🛡️ Protection</h3>
+
+            <ul>
+                <li>Avoid clicking unknown links.</li>
+                <li>Use official websites and applications.</li>
+                <li>Never enter banking details on suspicious websites.</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "payment") {
+
+        title = "💳 Payment Verification";
+
+        content = `
+            <h3>Verify Before Paying</h3>
+
+            <p>
+                Checking transaction details before approving
+                a payment helps reduce the risk of accidental
+                or fraudulent transfers.
+            </p>
+
+            <h3>⚠️ Important Checks</h3>
+
+            <ul>
+                <li>Verify the receiver's name.</li>
+                <li>Check the payment amount carefully.</li>
+                <li>Review unexpected payment requests.</li>
+                <li>Do not approve transactions under pressure.</li>
+            </ul>
+
+            <h3>🛡️ Protection</h3>
+
+            <p>
+                Confirm every transaction carefully and
+                keep a record of successful payments.
+            </p>
+        `;
+    }
+
+    else if (type === "report") {
+
+        title = "📞 Fraud Reporting";
+
+        content = `
+            <h3>What to Do After Suspected Fraud</h3>
+
+            <p>
+                Quick reporting of suspected digital-payment
+                fraud can help the appropriate authorities
+                and bank take necessary action.
+            </p>
+
+            <h3>📋 Important Information</h3>
+
+            <ul>
+                <li>Keep the transaction ID or reference number.</li>
+                <li>Save screenshots of suspicious messages.</li>
+                <li>Keep relevant transaction details available.</li>
+                <li>Inform your bank through its official channels.</li>
+            </ul>
+
+            <h3>🛡️ Official Reporting</h3>
+
+            <p>
+                In India, suspected cyber financial fraud can
+                be reported through the National Cyber Crime
+                Helpline 1930 or the official cybercrime portal.
+            </p>
+        `;
+    }
+
+    const safetyInfo = document.getElementById("safety-info");
+
+    if (safetyInfo) {
+
+        safetyInfo.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        safetyInfo.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+</script>
+
+</body>
+</html>

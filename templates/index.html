@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberTrace | UPI Fraud Protection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡</span>
+            <span>Cyber<span>Trace</span></span>
+        </div>
+
+        <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/fraud">Fraud Types</a>
+    <a href="/laws">Cyber Laws</a>
+    <a href="/safety">Safety</a>
+</nav>
+
+<a href="/analyze" class="nav-button">Analyze Fraud</a>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                <span></span> UPI SECURITY & FRAUD ANALYSIS
+            </div>
+
+            <h1>
+                Detect.
+                <span>Analyze.</span>
+                Protect.
+            </h1>
+
+            <p>
+                CyberTrace is a UPI fraud analysis and cyber law awareness
+                system designed to help users understand suspicious digital
+                payment incidents and improve their security.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#analyzer" class="primary-btn">
+                    🔍 Analyze UPI Fraud
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Explore CyberTrace →
+                </a>
+            </div>
+
+            <div class="trust-row">
+                <div>
+                    <strong>5+</strong>
+                    <small>Fraud Categories</small>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <small>Security Awareness</small>
+                </div>
+
+                <div>
+                    <strong>100%</strong>
+                    <small>Educational Focus</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Security Dashboard -->
+        <div class="dashboard">
+
+            <div class="dashboard-top">
+                <span>CYBERTRACE</span>
+                <span class="live"><i></i> SYSTEM ACTIVE</span>
+            </div>
+
+            <div class="shield">
+                🛡️
+            </div>
+
+            <h3>UPI Security Monitor</h3>
+
+            <p class="dashboard-sub">
+                Fraud indicators & security analysis
+            </p>
+
+            <div class="risk-box">
+                <div>
+                    <small>SECURITY STATUS</small>
+                    <h2>Protected</h2>
+                </div>
+
+                <div class="status-check">✓</div>
+            </div>
+
+            <div class="mini-bars">
+                <div>
+                    <span>Transaction Safety</span>
+                    <b>92%</b>
+                    <div class="bar">
+                        <i style="width:92%"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <span>Fraud Awareness</span>
+                    <b>86%</b>
+                    <div class="bar">
+                        <i style="width:86%"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-footer">
+                <span>🔐 Secure Analysis</span>
+                <span>⚡ Real-time UI</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+    <section id="about" class="section">
+
+    <div class="section-heading">
+
+        <span>ABOUT CYBERTRACE</span>
+
+        <h2>Understand the threat before it becomes a loss.</h2>
+
+        <p>
+            CyberTrace combines UPI fraud awareness, incident analysis,
+            cyber-law information and security recommendations in one
+            platform.
+        </p>
+
+    </div>
+
+
+    <div class="feature-cards">
+
+        <!-- Fraud Analysis -->
+        <div class="feature-card clickable-card"
+             onclick="showAboutInfo('fraud')">
+
+            <div class="feature-icon">🔍</div>
+            <h3>Fraud Analysis</h3>
+
+            <p>
+                Analyze suspicious UPI incidents and identify important
+                fraud indicators.
+            </p>
+
+            <span class="learn-more">
+                Click to Learn More →
+            </span>
+
+        </div>
+
+
+        <!-- Cyber Laws -->
+        <div class="feature-card clickable-card"
+             onclick="showAboutInfo('laws')">
+
+            <div class="feature-icon">⚖️</div>
+
+            <h3>Cyber Laws</h3>
+
+            <p>
+                Understand the legal relevance of digital payment fraud
+                and cybercrime.
+            </p>
+
+            <span class="learn-more">
+                Click to Learn More →
+            </span>
+
+        </div>
+
+
+        <!-- Protection -->
+        <div class="feature-card clickable-card"
+             onclick="showAboutInfo('protection')">
+
+            <div class="feature-icon">🛡️</div>
+
+            <h3>Protection</h3>
+
+            <p>
+                Learn practical security measures for safer digital
+                payments.
+            </p>
+
+            <span class="learn-more">
+                Click to Learn More →
+            </span>
+
+        </div>
+
+    </div>
+    <div id="about-info"></div>
+
+
+    <!-- Information will appear here after clicking -->
+
+    <div id="aboutInfo" class="about-info-box"></div>
+
+</section>
+
+
+
+    <!-- Fraud Types -->
+    <section id="frauds" class="section dark-section">
+
+        <div class="section-heading">
+            <span>COMMON UPI THREATS</span>
+            <h2>Know the most common fraud techniques.</h2>
+        </div>
+
+        <div class="fraud-grid">
+
+    <!-- 01 Fake QR Code -->
+    <div class="fraud-card">
+        <div class="fraud-number">01</div>
+        <div class="fraud-icon">▣</div>
+
+        <h3>Fake QR Code</h3>
+
+        <p>
+            Fraudsters may use deceptive QR codes to trick users into
+            making an unintended payment.
+        </p>
+
+       <a href="javascript:void(0)" onclick="showFraudInfo('qr')">
+    Analyze →
+</a>
+
+<div id="fraud-result-qr"></div>
+
+</div>
+
+    <!-- 02 Payment Request -->
+    <div class="fraud-card">
+        <div class="fraud-number">02</div>
+        <div class="fraud-icon">💸</div>
+
+        <h3>Payment Request</h3>
+
+        <p>
+            Unexpected collect or payment requests can be used to
+            deceive users.
+        </p>
+
+          
+    <a href="javascript:void(0)" onclick="showFraudInfo('payment')">
+    Analyze →
+</a>
+
+<div id="fraud-result-payment"></div>
+
+</div>
+
+
+    <!-- 03 Phishing Link -->
+    <div class="fraud-card">
+        <div class="fraud-number">03</div>
+        <div class="fraud-icon">🔗</div>
+
+        <h3>Phishing Link</h3>
+
+        <p>
+            Suspicious links may attempt to obtain sensitive account
+            or payment information.
+        </p>
+
+        <a href="javascript:void(0)" onclick="showFraudInfo('phishing')">
+    Analyze →
+</a>
+
+<div id="fraud-result-phishing"></div>
+
+</div>
+
+    <!-- 04 Fake Customer Care -->
+    <div class="fraud-card">
+        <div class="fraud-number">04</div>
+        <div class="fraud-icon">☎</div>
+
+        <h3>Fake Customer Care</h3>
+
+        <p>
+            Criminals may impersonate customer-support representatives
+            to gain trust.
+        </p>
+
+       <a href="javascript:void(0)" onclick="showFraudInfo('customer')">
+    Analyze →
+</a>
+
+<div id="fraud-result-customer"></div>
+
+</div>
+    
+
+        <!-- 05 Fake Cashback -->
+<div class="fraud-card">
+    <div class="fraud-number">05</div>
+    <div class="fraud-icon">🎁</div>
+
+    <h3>Fake Cashback</h3>
+
+    <p>
+        Fake rewards, cashback or prize messages may be used to
+        encourage unsafe actions.
+    </p>
+
+    <a href="javascript:void(0)" onclick="showFraudInfo('cashback')">
+        Analyze →
+    </a>
+
+    <div id="fraud-result-cashback"></div>
+
+</div>
+
+</div>
+    </section>
+
+
+    <!-- Analyzer Preview -->
+    <section id="analyzer" class="section analyzer-section">
+<!-- QR CODE SECURITY SCANNER -->
+<section class="qr-scanner-section">
+
+    <div class="section-title">
+        <span>📷</span>
+        <h2>QR Code Security Scanner</h2>
+        <p>Upload a UPI QR code image for CyberTrace analysis</p>
+    </div>
+
+    <div class="qr-upload-card">
+
+        <div class="upload-icon">📱</div>
+
+        <h3>Upload QR Code</h3>
+
+        <p>
+            Select a QR code image from your computer.
+            CyberTrace will scan and analyze the QR information.
+        </p>
+
+        <label for="qrImage" class="upload-btn">
+            📁 Choose QR Image
+        </label>
+
+        <input
+            type="file"
+            id="qrImage"
+            accept="image/png, image/jpeg, image/jpg"
+            hidden
+        >
+
+        <div id="qrPreview" class="qr-preview">
+            <span>QR preview will appear here</span>
+        </div>
+
+        <button type="button" class="scan-qr-btn" onclick="previewQR()">
+            🔍 Scan QR Code
+        </button>
+
+        <div id="qrStatus" class="qr-status"></div>
+
+    </div>
+
+</section>
+        <div class="analyzer-container">
+
+            <div class="analyzer-text">
+                <span>FRAUD RISK ANALYZER</span>
+
+                <h2>
+                    Analyze a suspicious
+                    <strong>UPI incident.</strong>
+                </h2>
+
+                <p>
+                    Enter incident information and CyberTrace will evaluate
+                    selected risk indicators and provide security guidance.
+                </p>
+
+                <div class="check-list">
+                    <p>✓ Fraud category analysis</p>
+                    <p>✓ Suspicious activity indicators</p>
+                    <p>✓ Risk assessment</p>
+                    <p>✓ Safety recommendations</p>
+                </div>
+            </div>
+
+
+            <div class="analyzer-card">
+
+                <div class="analyzer-header">
+                    <div>
+                        <small>STEP 01</small>
+                        <h3>Incident Information</h3>
+                    </div>
+
+                    <span>🔐</span>
+                </div>
+
+                <label>Fraud Type</label>
+
+<select id="fraudType">
+    <option value="">Select fraud type</option>
+    <option value="Fake QR Code">Fake QR Code</option>
+    <option value="Fake Payment Request">Fake Payment Request</option>
+    <option value="Phishing Link">Phishing Link</option>
+    <option value="Fake Customer Care">Fake Customer Care</option>
+    <option value="Fake Cashback">Fake Cashback</option>
+</select>
+
+                <label>Was an unexpected payment request received?</label>
+
+                <select>
+                    <option>Select answer</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+
+                <label>Was sensitive information requested?</label>
+
+                <select>
+                    <option>Select answer</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+
+                <button class="analyze-btn" onclick="analyzeFraud()">
+                    Analyze Incident →
+                </button>
+
+          <div id="result"></div>  
+
+        </div>
+        </div>
+
+    </section>
+
+
+    <!-- Cyber Laws -->
+    <section id="laws" class="section law-section">
+
+        <div class="section-heading">
+            <span>CYBER LAW & LEGAL AWARENESS</span>
+
+            <h2>
+                Understand the legal side of
+                digital payment fraud.
+            </h2>
+
+            <p>
+                CyberTrace will provide educational information about
+                applicable Indian cyber-law and digital-payment regulations.
+            </p>
+        </div>
+
+        
+<div class="law-cards">
+            <div class="law-card" onclick="showLawInfo('it')">
+                <span>⚖️</span>
+                <h3>Information Technology Act</h3>
+                <p>
+                    Relevant provisions can be studied in relation to
+                    cyber offences and electronic records.
+                </p>
+            </div>
+ <div class="law-card" onclick="showLawInfo('security')">
+    <span>🔐</span>
+    <h3>Digital Payment Security</h3>
+    <p>
+        Learn important practices for protecting UPI payments
+        and avoiding suspicious payment requests.
+    </p>
+</div>
+
+<div class="law-card" onclick="showLawInfo('reporting')">
+    <span>📋</span>
+    <h3>Incident Reporting</h3>
+    <p>
+        Learn why quick reporting and preserving transaction
+        details and digital evidence are important.
+    </p>
+</div>
+</div>
+            
+
+            
+        </div>
+        <div id="law-info"></div>
+
+    </section>
+
+</script><!-- REAL QR SCANNER -->
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+<script>
+const qrInput = document.getElementById("qrImage");
+const qrPreview = document.getElementById("qrPreview");
+const qrStatus = document.getElementById("qrStatus");
+
+qrInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+
+        qrPreview.innerHTML = `
+            <img src="${event.target.result}"
+                 id="qrImagePreview"
+                 style="max-width:280px; max-height:280px; border-radius:15px;">
+        `;
+
+        qrStatus.innerHTML =
+            "✅ QR image loaded. Click Scan QR Code.";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+
+
+
+   function previewQR() {
+
+    const image = document.getElementById("qrImagePreview");
+
+    if (!image) {
+        qrStatus.innerHTML =
+            "⚠️ Please choose a QR image first.";
+        return;
+    }
+
+    qrStatus.innerHTML = "🔍 Scanning QR Code...";
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+
+    context.drawImage(image, 0, 0);
+
+    const imageData = context.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    const code = jsQR(
+        imageData.data,
+        imageData.width,
+        imageData.height
+    );
+
+    if (!code) {
+        qrStatus.innerHTML = `
+            <div style="padding:20px;">
+                ❌ QR Code could not be detected.<br><br>
+                Please upload a clear QR code image.
+            </div>
+        `;
+        return;
+    }
+
+    const qrData = code.data;
+
+    let risk = "Caution - Verify Before Payment";
+    let riskColor = "#f59e0b";
+    let riskIcon = "🟠";
+
+    let receiverName = "Not detected";
+    let upiId = "Not detected";
+    let amount = "Not specified";
+
+    try {
+
+        const url = new URL(qrData);
+
+        const pa = url.searchParams.get("pa");
+        const pn = url.searchParams.get("pn");
+        const am = url.searchParams.get("am");
+
+        if (pa) {
+            upiId = pa;
+        }
+
+        if (pn) {
+            receiverName = decodeURIComponent(pn);
+        }
+
+        if (am) {
+            amount = "₹" + am;
+        }
+
+    } catch (error) {
+        // Normal QR text
+    }
+
+        /* RISK CHECK */
+
+    const lowerQR = qrData.toLowerCase();
+
+if (
+    lowerQR.startsWith("upi://pay?") &&
+    upiId !== "Not detected" &&
+    receiverName !== "Not detected"
+) {
+    risk = "Safe Format - Verify Details";
+    riskColor = "#22c55e";
+    riskIcon = "🟢";
+
+} else if (
+    lowerQR.startsWith("upi://pay?") &&
+    upiId !== "Not detected"
+) {
+    risk = "Caution - Verify Before Payment";
+    riskColor = "#f59e0b";
+    riskIcon = "🟠";
+
+} else {
+    risk = "Suspicious / Unrecognized QR";
+    riskColor = "#ef4444";
+    riskIcon = "🔴";
+}
+
+    qrStatus.innerHTML = `
+        <div style="
+            margin-top:20px;
+            padding:25px;
+            border-radius:18px;
+            background:#07152f;
+            border:1px solid #00c6ff;
+            text-align:left;
+        ">
+
+            <h2 style="color:#00c6ff;">
+                🔎 QR Analysis Result
+            </h2>
+
+            <p>
+                <strong>QR Risk Assessment:</strong>
+                <span style="
+                    color:${riskColor};
+                    font-weight:700;
+                ">
+                    ${riskIcon} ${risk}
+                </span>
+            </p>
+
+            <p>
+                <strong>Receiver Name:</strong>
+                ${receiverName}
+            </p>
+
+            <p>
+                <strong>UPI ID:</strong>
+                ${upiId}
+            </p>
+
+            <p>
+                <strong>Amount:</strong>
+                ${amount}
+            </p>
+
+            <hr>
+
+            <h3>⚠️ Risk Assessment</h3>
+
+            <p>
+                Verify the receiver name and UPI ID before making
+                any payment.
+            </p>
+
+            <h3>🛡️ Payment Safety Check</h3>
+
+            <ul>
+                <li>Verify the receiver name before payment.</li>
+                <li>Check the UPI ID carefully.</li>
+                <li>Never enter your UPI PIN to receive money.</li>
+                <li>Do not pay if the receiver details look suspicious.</li>
+            </ul>
+
+            <h3>📋 Decoded Data</h3>
+
+            <p>
+                <span style="word-break:break-all;">
+                    ${qrData}
+                </span>
+            </p>
+
+        </div>
+    `;
+}
+
+
+</script>
+<script>
+function showFraudInfo(type) {
+
+
+    let title = "";
+    let content = "";
+
+    if (type === "qr") {
+        title = "▣ Fake QR Code";
+        content = `
+            <h3>How Fake QR Fraud Works</h3>
+            <p>Fraudsters may use deceptive QR codes to trick users into making an unintended payment.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>QR code comes from an unknown source</li>
+                <li>Receiver name is not verified</li>
+                <li>User is pressured to scan quickly</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Verify the receiver name before payment</li>
+                <li>Do not scan unknown QR codes</li>
+                <li>Never enter UPI PIN to receive money</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "payment") {
+        title = "💸 Fake Payment Request";
+        content = `
+            <h3>How Payment Request Fraud Works</h3>
+            <p>Fraudsters may send unexpected payment or collect requests to trick users into approving a transaction.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unexpected payment request</li>
+                <li>Pressure to approve immediately</li>
+                <li>Receiver identity is not verified</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Do not approve unknown payment requests</li>
+                <li>Verify the receiver before paying</li>
+                <li>Never share UPI PIN or OTP</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "phishing") {
+        title = "🔗 Phishing Link";
+        content = `
+            <h3>How Phishing Link Fraud Works</h3>
+            <p>Fraudsters may send links that imitate trusted websites or services to obtain sensitive information.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unknown or suspicious website address</li>
+                <li>Urgent message asking you to click</li>
+                <li>Request for login, OTP or payment information</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Do not open suspicious links</li>
+                <li>Check the website address carefully</li>
+                <li>Never share OTP, password or UPI PIN</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "customer") {
+        title = "☎ Fake Customer Care";
+        content = `
+            <h3>How Fake Customer Care Fraud Works</h3>
+            <p>Fraudsters may impersonate customer-support representatives to gain the user's trust.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unknown person claims to be customer support</li>
+                <li>Request for OTP, PIN or account details</li>
+                <li>Request to install remote-access software</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Use customer-care details from the official app or website</li>
+                <li>Never share OTP or UPI PIN</li>
+                <li>Do not install unknown remote-access applications</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "cashback") {
+        title = "🎁 Fake Cashback";
+        content = `
+            <h3>How Fake Cashback Fraud Works</h3>
+            <p>Fraudsters may send fake cashback, reward or prize messages to encourage unsafe actions.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unexpected cashback or reward message</li>
+                <li>Suspicious link to claim a reward</li>
+                <li>Request to pay money to receive cashback</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Verify offers through the official payment app</li>
+                <li>Do not pay money to receive cashback</li>
+                <li>Never share OTP or UPI PIN</li>
+            </ul>
+        `;
+
+    }
+
+    const resultBox = document.getElementById("fraud-result-" + type);
+
+    if (resultBox) {
+        resultBox.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        resultBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+</script>
+
+    <script>
+function analyzeFraud() {
+    const fraudType = document.querySelector('select').value;
+
+    const result = document.getElementById("result");
+
+    if (!result) return;
+
+    if (!fraudType) {
+        result.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>⚠️ Please Select Fraud Type</h2>
+                <p>Please select a fraud type before analyzing the incident.</p>
+            </div>
+        `;
+        return;
+    }
+
+    result.innerHTML = `
+        <div class="analysis-result-card">
+            <h2>🔍 Incident Analysis</h2>
+            <p><strong>Fraud Type:</strong> ${fraudType}</p>
+            <p><strong>Status:</strong> Incident analyzed successfully.</p>
+            <p>⚠️ Keep transaction details, screenshots and other evidence safe.</p>
+        </div>
+    `;
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script><script>
+function showAboutInfo(type) {
+
+    let title = "";
+    let content = "";
+
+    if (type === "fraud") {
+        title = "🔍 Fraud Analysis";
+        content = `
+            <h3>Fraud Analysis</h3>
+            <p>CyberTrace analyzes common UPI and digital payment fraud patterns and helps identify suspicious indicators.</p>
+
+            <h3>⚠️ Common Indicators</h3>
+            <ul>
+                <li>Unexpected payment requests</li>
+                <li>Suspicious QR codes or links</li>
+                <li>Unverified receiver details</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "laws") {
+        title = "⚖️ Cyber Laws";
+        content = `
+            <h3>Cyber Laws</h3>
+            <p>Cyber laws provide a legal framework for dealing with cybercrime and digital payment fraud.</p>
+
+            <h3>📋 Legal Relevance</h3>
+            <ul>
+                <li>Preserve transaction details and screenshots</li>
+                <li>Report suspected cyber fraud through appropriate channels</li>
+                <li>Protect digital and financial information</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "protection") {
+        title = "🛡️ Protection";
+        content = `
+            <h3>Protection Measures</h3>
+            <p>Simple security practices can help users stay safer while making digital payments.</p>
+
+            <h3>🔐 Safety Tips</h3>
+            <ul>
+                <li>Never share OTP or UPI PIN</li>
+                <li>Verify the receiver before making a payment</li>
+                <li>Do not open suspicious links</li>
+                <li>Use official customer-care channels</li>
+            </ul>
+        `;
+    }
+
+    const infoBox = document.getElementById("about-info");
+
+    if (infoBox) {
+        infoBox.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        infoBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+</script>
+<script>
+function showLawInfo(type) {
+
+    let title = "";
+    let content = "";
+
+     
+        if (type === "it") {
+    title = "⚖️ Information Technology Act";
+
+    content = `
+        <h3>About the IT Act</h3>
+
+        <p>
+            The Information Technology Act, 2000 is an important
+            cyber law in India. It provides a legal framework for
+            electronic records, digital transactions and certain
+            cyber offences.
+        </p>
+
+        <h3>⚖️ What is Cyber Law?</h3>
+
+        <p>
+            Cyber Law refers to laws and legal rules that deal with
+            computers, the internet, electronic records, digital
+            communication, online transactions and cybercrime.
+        </p>
+
+        <h3>📋 Relevance to CyberTrace</h3>
+
+        <ul>
+            <li>Provides legal recognition to electronic records.</li>
+            <li>Supports the legal framework for electronic transactions.</li>
+            <li>Addresses certain cyber offences and misuse of computer resources.</li>
+            <li>Digital payment fraud can involve electronic records and digital evidence.</li>
+            <li>Transaction details and other digital evidence can be important when reporting an incident.</li>
+        </ul>
+
+        <h3>🔐 Cyber Law & UPI Fraud</h3>
+
+        <p>
+            Cyber law is relevant to UPI and digital-payment fraud because
+            fraudulent online activities may involve electronic records,
+            digital transactions and other forms of digital evidence.
+        </p>
+
+        <h3>🛡️ Safety & Legal Awareness</h3>
+
+        <ul>
+            <li>Keep transaction records and screenshots safe.</li>
+            <li>Never share your UPI PIN or OTP.</li>
+            <li>Report suspected digital-payment fraud through appropriate channels.</li>
+        </ul>
+    `;
+}
+
+    else if (type === "security") {
+    title = "🔐 Digital Payment Security";
+
+    content = `
+        <h3>Safe Digital Payments</h3>
+
+        <p>
+            Digital payment security means protecting UPI and other
+            online payment transactions from fraud, misuse and
+            unauthorized access.
+        </p>
+
+        <h3>🛡️ Important Security Practices</h3>
+
+        <ul>
+            <li>Never share your UPI PIN or OTP with anyone.</li>
+            <li>Verify the receiver's name before making a payment.</li>
+            <li>Do not approve unknown or unexpected payment requests.</li>
+            <li>Use only trusted and official payment applications.</li>
+            <li>Do not click suspicious links received through messages.</li>
+        </ul>
+
+        <h3>⚠️ Protection Against UPI Fraud</h3>
+
+        <p>
+            Users should carefully verify payment requests, QR codes
+            and transaction details before approving any digital payment.
+        </p>
+
+        <h3>📋 Relevance to CyberTrace</h3>
+
+        <p>
+            CyberTrace helps users understand common digital-payment
+            risks and follow safer practices while using UPI services.
+        </p>
+    `;
+}
+
+    
+        else if (type === "reporting") {
+    title = "📋 Incident Reporting";
+
+    content = `
+        <h3>Why Reporting Matters</h3>
+
+        <p>
+            Reporting a suspected digital-payment fraud incident
+            helps preserve important information and supports the
+            appropriate response to the incident.
+        </p>
+
+        <h3>📌 What to Preserve</h3>
+
+        <ul>
+            <li>Transaction details and reference numbers.</li>
+            <li>Screenshots of suspicious messages or transactions.</li>
+            <li>Relevant phone numbers, links or other available evidence.</li>
+            <li>Details of the payment or suspicious request.</li>
+        </ul>
+
+        <h3>⚖️ Cyber Law Relevance</h3>
+
+        <p>
+            Digital-payment fraud may involve electronic records,
+            digital transactions and other digital evidence. Preserving
+            such information can be important when reporting an incident.
+        </p>
+
+        <h3>🛡️ Reporting Safety</h3>
+
+        <ul>
+            <li>Report suspected fraud through appropriate official channels.</li>
+            <li>Keep transaction records and evidence safe.</li>
+            <li>Do not delete important messages or transaction details.</li>
+        </ul>
+
+        <h3>🔐 Relevance to CyberTrace</h3>
+
+        <p>
+            CyberTrace creates awareness about digital-payment fraud,
+            evidence preservation and the importance of appropriate
+            incident reporting.
+        </p>
+    `;
+}
+
+    const lawInfo = document.getElementById("law-info");
+
+    if (lawInfo) {
+        lawInfo.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        lawInfo.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+</script>
+
+          
+            </div>
+
+        </div>
+        <div id="law-info"></div>
+
+    </section>
+    <section class="section law-section">
+    <div class="section-heading">
+    <span>UPI SECURITY & AWARENESS</span>
+    <h2>Stay Safe from Digital Payment Fraud.</h2>
+    <p>
+        Learn important safety practices to protect your
+        UPI transactions and personal information.
+    </p>
+</div>
+<div class="fraud-grid">
+
+    <div class="fraud-card" onclick="showSafetyInfo('pin')">
+        <div class="fraud-number">01</div>
+        <div class="fraud-icon">🔐</div>
+        <h3>UPI PIN Safety</h3>
+        <p>Protect your UPI PIN and payment credentials.</p>
+    </div>
+
+    <div class="fraud-card" onclick="showSafetyInfo('qr')">
+        <div class="fraud-number">02</div>
+        <div class="fraud-icon">▣</div>
+        <h3>QR Code Safety</h3>
+        <p>Follow safe practices before scanning QR codes.</p>
+    </div>
+
+    <div class="fraud-card" onclick="showSafetyInfo('link')">
+        <div class="fraud-number">03</div>
+        <div class="fraud-icon">🔗</div>
+        <h3>Link Safety</h3>
+        <p>Identify suspicious links and protect your information.</p>
+    </div>
+
+    <div class="fraud-card" onclick="showSafetyInfo('payment')">
+        <div class="fraud-number">04</div>
+        <div class="fraud-icon">💳</div>
+        <h3>Payment Verification</h3>
+        <p>Verify payment details before approving transactions.</p>
+    </div>
+
+    <div class="fraud-card" onclick="showSafetyInfo('report')">
+        <div class="fraud-number">05</div>
+        <div class="fraud-icon">📞</div>
+        <h3>Fraud Reporting</h3>
+        <p>Learn how to report suspected digital payment fraud.</p>
+    </div>
+
+</div>
+<div id="safety-info"></div>
+</section>
+    <!-- Safety -->
+    <section id="safety" class="section safety-section">
+
+        <div class="safety-content">
+
+            <div>
+                <span>STAY SAFE</span>
+
+                <h2>
+                    Simple habits can prevent
+                    serious UPI fraud.
+                </h2>
+
+                <p>
+                    CyberTrace promotes awareness so users can make safer
+                    decisions while using digital payment services.
+                </p>
+            </div>
+
+            <div class="safety-list">
+
+                <div>
+                    <b>01</b>
+                    <span>Never share your UPI PIN or OTP with anyone.</span>
+                </div>
+
+                <div>
+                    <b>02</b>
+                    <span>Verify payment requests before approving them.</span>
+                </div>
+
+                <div>
+                    <b>03</b>
+                    <span>Do not open suspicious payment links.</span>
+                </div>
+
+                <div>
+                    <b>04</b>
+                    <span>Use official customer-support channels.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-logo">
+            🛡 CyberTrace
+        </div>
+
+        <p>
+            UPI Fraud Detection, Analysis & Cyber Law Awareness System
+        </p>
+
+        <small>
+            BCA Cyber Security Project • 2026
+        </small>
+
+    </footer>
+
+</script><!-- REAL QR SCANNER -->
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+<script>
+const qrInput = document.getElementById("qrImage");
+const qrPreview = document.getElementById("qrPreview");
+const qrStatus = document.getElementById("qrStatus");
+
+qrInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+
+        qrPreview.innerHTML = `
+            <img src="${event.target.result}"
+                 id="qrImagePreview"
+                 style="max-width:280px; max-height:280px; border-radius:15px;">
+        `;
+
+        qrStatus.innerHTML =
+            "✅ QR image loaded. Click Scan QR Code.";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+
+
+
+   function previewQR() {
+
+    const image = document.getElementById("qrImagePreview");
+
+    if (!image) {
+        qrStatus.innerHTML =
+            "⚠️ Please choose a QR image first.";
+        return;
+    }
+
+    qrStatus.innerHTML = "🔍 Scanning QR Code...";
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+
+    context.drawImage(image, 0, 0);
+
+    const imageData = context.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    const code = jsQR(
+        imageData.data,
+        imageData.width,
+        imageData.height
+    );
+
+    if (!code) {
+        qrStatus.innerHTML = `
+            <div style="padding:20px;">
+                ❌ QR Code could not be detected.<br><br>
+                Please upload a clear QR code image.
+            </div>
+        `;
+        return;
+    }
+
+    const qrData = code.data;
+
+    let risk = "Caution - Verify Before Payment";
+    let riskColor = "#f59e0b";
+    let riskIcon = "🟠";
+
+    let receiverName = "Not detected";
+    let upiId = "Not detected";
+    let amount = "Not specified";
+
+    try {
+
+        const url = new URL(qrData);
+
+        const pa = url.searchParams.get("pa");
+        const pn = url.searchParams.get("pn");
+        const am = url.searchParams.get("am");
+
+        if (pa) {
+            upiId = pa;
+        }
+
+        if (pn) {
+            receiverName = decodeURIComponent(pn);
+        }
+
+        if (am) {
+            amount = "₹" + am;
+        }
+
+    } catch (error) {
+        // Normal QR text
+    }
+
+        /* RISK CHECK */
+
+    const lowerQR = qrData.toLowerCase();
+
+    if (
+        lowerQR.includes("upi://pay") &&
+        upiId !== "Not detected"
+    ) {
+
+        risk = "Caution - Verify Before Payment";
+        riskColor = "#f59e0b";
+        riskIcon = "🟠";
+
+    } else {
+
+        risk = "Suspicious QR";
+        riskColor = "#ef4444";
+        riskIcon = "🔴";
+
+    }
+
+    qrStatus.innerHTML = `
+        <div style="
+            margin-top:20px;
+            padding:25px;
+            border-radius:18px;
+            background:#07152f;
+            border:1px solid #00c6ff;
+            text-align:left;
+        ">
+
+            <h2 style="color:#00c6ff;">
+                🔎 QR Analysis Result
+            </h2>
+
+            <p>
+                <strong>QR Risk Assessment:</strong>
+                <span style="
+                    color:${riskColor};
+                    font-weight:700;
+                ">
+                    ${riskIcon} ${risk}
+                </span>
+            </p>
+
+            <p>
+                <strong>Receiver Name:</strong>
+                ${receiverName}
+            </p>
+
+            <p>
+                <strong>UPI ID:</strong>
+                ${upiId}
+            </p>
+
+            <p>
+                <strong>Amount:</strong>
+                ${amount}
+            </p>
+
+            <hr>
+
+            <h3>⚠️ Risk Assessment</h3>
+
+            <p>
+                Verify the receiver name and UPI ID before making
+                any payment.
+            </p>
+
+            <h3>🛡️ Payment Safety Check</h3>
+
+            <ul>
+                <li>Verify the receiver name before payment.</li>
+                <li>Check the UPI ID carefully.</li>
+                <li>Never enter your UPI PIN to receive money.</li>
+                <li>Do not pay if the receiver details look suspicious.</li>
+            </ul>
+
+            <h3>📋 Decoded Data</h3>
+
+            <p>
+                <span style="word-break:break-all;">
+                    ${qrData}
+                </span>
+            </p>
+
+        </div>
+    `;
+}
+
+
+</script>
+<script>
+function showFraudInfo(type) {
+
+
+    let title = "";
+    let content = "";
+
+    if (type === "qr") {
+        title = "▣ Fake QR Code";
+        content = `
+            <h3>How Fake QR Fraud Works</h3>
+            <p>Fraudsters may use deceptive QR codes to trick users into making an unintended payment.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>QR code comes from an unknown source</li>
+                <li>Receiver name is not verified</li>
+                <li>User is pressured to scan quickly</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Verify the receiver name before payment</li>
+                <li>Do not scan unknown QR codes</li>
+                <li>Never enter UPI PIN to receive money</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "payment") {
+        title = "💸 Fake Payment Request";
+        content = `
+            <h3>How Payment Request Fraud Works</h3>
+            <p>Fraudsters may send unexpected payment or collect requests to trick users into approving a transaction.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unexpected payment request</li>
+                <li>Pressure to approve immediately</li>
+                <li>Receiver identity is not verified</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Do not approve unknown payment requests</li>
+                <li>Verify the receiver before paying</li>
+                <li>Never share UPI PIN or OTP</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "phishing") {
+        title = "🔗 Phishing Link";
+        content = `
+            <h3>How Phishing Link Fraud Works</h3>
+            <p>Fraudsters may send links that imitate trusted websites or services to obtain sensitive information.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unknown or suspicious website address</li>
+                <li>Urgent message asking you to click</li>
+                <li>Request for login, OTP or payment information</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Do not open suspicious links</li>
+                <li>Check the website address carefully</li>
+                <li>Never share OTP, password or UPI PIN</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "customer") {
+        title = "☎ Fake Customer Care";
+        content = `
+            <h3>How Fake Customer Care Fraud Works</h3>
+            <p>Fraudsters may impersonate customer-support representatives to gain the user's trust.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unknown person claims to be customer support</li>
+                <li>Request for OTP, PIN or account details</li>
+                <li>Request to install remote-access software</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Use customer-care details from the official app or website</li>
+                <li>Never share OTP or UPI PIN</li>
+                <li>Do not install unknown remote-access applications</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "cashback") {
+        title = "🎁 Fake Cashback";
+        content = `
+            <h3>How Fake Cashback Fraud Works</h3>
+            <p>Fraudsters may send fake cashback, reward or prize messages to encourage unsafe actions.</p>
+
+            <h3>⚠️ Warning Signs</h3>
+            <ul>
+                <li>Unexpected cashback or reward message</li>
+                <li>Suspicious link to claim a reward</li>
+                <li>Request to pay money to receive cashback</li>
+            </ul>
+
+            <h3>🛡️ Safety Measures</h3>
+            <ul>
+                <li>Verify offers through the official payment app</li>
+                <li>Do not pay money to receive cashback</li>
+                <li>Never share OTP or UPI PIN</li>
+            </ul>
+        `;
+
+    }
+
+    const resultBox = document.getElementById("fraud-result-" + type);
+
+    if (resultBox) {
+        resultBox.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        resultBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+</script>
+
+    <script>
+function analyzeFraud() {
+    const fraudType = document.querySelector('select').value;
+
+    const result = document.getElementById("result");
+
+    if (!result) return;
+
+    if (!fraudType) {
+        result.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>⚠️ Please Select Fraud Type</h2>
+                <p>Please select a fraud type before analyzing the incident.</p>
+            </div>
+        `;
+        return;
+    }
+
+    result.innerHTML = `
+        <div class="analysis-result-card">
+            <h2>🔍 Incident Analysis</h2>
+            <p><strong>Fraud Type:</strong> ${fraudType}</p>
+            <p><strong>Status:</strong> Incident analyzed successfully.</p>
+            <p>⚠️ Keep transaction details, screenshots and other evidence safe.</p>
+        </div>
+    `;
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script><script>
+function showAboutInfo(type) {
+
+    let title = "";
+    let content = "";
+
+    if (type === "fraud") {
+        title = "🔍 Fraud Analysis";
+        content = `
+            <h3>Fraud Analysis</h3>
+            <p>CyberTrace analyzes common UPI and digital payment fraud patterns and helps identify suspicious indicators.</p>
+
+            <h3>⚠️ Common Indicators</h3>
+            <ul>
+                <li>Unexpected payment requests</li>
+                <li>Suspicious QR codes or links</li>
+                <li>Unverified receiver details</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "laws") {
+        title = "⚖️ Cyber Laws";
+        content = `
+            <h3>Cyber Laws</h3>
+            <p>Cyber laws provide a legal framework for dealing with cybercrime and digital payment fraud.</p>
+
+            <h3>📋 Legal Relevance</h3>
+            <ul>
+                <li>Preserve transaction details and screenshots</li>
+                <li>Report suspected cyber fraud through appropriate channels</li>
+                <li>Protect digital and financial information</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "protection") {
+        title = "🛡️ Protection";
+        content = `
+            <h3>Protection Measures</h3>
+            <p>Simple security practices can help users stay safer while making digital payments.</p>
+
+            <h3>🔐 Safety Tips</h3>
+            <ul>
+                <li>Never share OTP or UPI PIN</li>
+                <li>Verify the receiver before making a payment</li>
+                <li>Do not open suspicious links</li>
+                <li>Use official customer-care channels</li>
+            </ul>
+        `;
+    }
+
+    const infoBox = document.getElementById("about-info");
+
+    if (infoBox) {
+        infoBox.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        infoBox.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+</script>
+<script>
+function showLawInfo(type) {
+
+    let title = "";
+    let content = "";
+
+     
+        if (type === "it") {
+    title = "⚖️ Information Technology Act";
+
+    content = `
+        <h3>About the IT Act</h3>
+
+        <p>
+            The Information Technology Act, 2000 is an important
+            cyber law in India. It provides a legal framework for
+            electronic records, digital transactions and certain
+            cyber offences.
+        </p>
+
+        <h3>⚖️ What is Cyber Law?</h3>
+
+        <p>
+            Cyber Law refers to laws and legal rules that deal with
+            computers, the internet, electronic records, digital
+            communication, online transactions and cybercrime.
+        </p>
+
+        <h3>📋 Relevance to CyberTrace</h3>
+
+        <ul>
+            <li>Provides legal recognition to electronic records.</li>
+            <li>Supports the legal framework for electronic transactions.</li>
+            <li>Addresses certain cyber offences and misuse of computer resources.</li>
+            <li>Digital payment fraud can involve electronic records and digital evidence.</li>
+            <li>Transaction details and other digital evidence can be important when reporting an incident.</li>
+        </ul>
+
+        <h3>🔐 Cyber Law & UPI Fraud</h3>
+
+        <p>
+            Cyber law is relevant to UPI and digital-payment fraud because
+            fraudulent online activities may involve electronic records,
+            digital transactions and other forms of digital evidence.
+        </p>
+
+        <h3>🛡️ Safety & Legal Awareness</h3>
+
+        <ul>
+            <li>Keep transaction records and screenshots safe.</li>
+            <li>Never share your UPI PIN or OTP.</li>
+            <li>Report suspected digital-payment fraud through appropriate channels.</li>
+        </ul>
+    `;
+}
+
+    else if (type === "security") {
+    title = "🔐 Digital Payment Security";
+
+    content = `
+        <h3>Safe Digital Payments</h3>
+
+        <p>
+            Digital payment security means protecting UPI and other
+            online payment transactions from fraud, misuse and
+            unauthorized access.
+        </p>
+
+        <h3>🛡️ Important Security Practices</h3>
+
+        <ul>
+            <li>Never share your UPI PIN or OTP with anyone.</li>
+            <li>Verify the receiver's name before making a payment.</li>
+            <li>Do not approve unknown or unexpected payment requests.</li>
+            <li>Use only trusted and official payment applications.</li>
+            <li>Do not click suspicious links received through messages.</li>
+        </ul>
+
+        <h3>⚠️ Protection Against UPI Fraud</h3>
+
+        <p>
+            Users should carefully verify payment requests, QR codes
+            and transaction details before approving any digital payment.
+        </p>
+
+        <h3>📋 Relevance to CyberTrace</h3>
+
+        <p>
+            CyberTrace helps users understand common digital-payment
+            risks and follow safer practices while using UPI services.
+        </p>
+    `;
+}
+
+    
+        else if (type === "reporting") {
+    title = "📋 Incident Reporting";
+
+    content = `
+        <h3>Why Reporting Matters</h3>
+
+        <p>
+            Reporting a suspected digital-payment fraud incident
+            helps preserve important information and supports the
+            appropriate response to the incident.
+        </p>
+
+        <h3>📌 What to Preserve</h3>
+
+        <ul>
+            <li>Transaction details and reference numbers.</li>
+            <li>Screenshots of suspicious messages or transactions.</li>
+            <li>Relevant phone numbers, links or other available evidence.</li>
+            <li>Details of the payment or suspicious request.</li>
+        </ul>
+
+        <h3>⚖️ Cyber Law Relevance</h3>
+
+        <p>
+            Digital-payment fraud may involve electronic records,
+            digital transactions and other digital evidence. Preserving
+            such information can be important when reporting an incident.
+        </p>
+
+        <h3>🛡️ Reporting Safety</h3>
+
+        <ul>
+            <li>Report suspected fraud through appropriate official channels.</li>
+            <li>Keep transaction records and evidence safe.</li>
+            <li>Do not delete important messages or transaction details.</li>
+        </ul>
+
+        <h3>🔐 Relevance to CyberTrace</h3>
+
+        <p>
+            CyberTrace creates awareness about digital-payment fraud,
+            evidence preservation and the importance of appropriate
+            incident reporting.
+        </p>
+    `;
+}
+
+    const lawInfo = document.getElementById("law-info");
+
+    if (lawInfo) {
+        lawInfo.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        lawInfo.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+</script>
+<script>
+
+function showSafetyInfo(type) {
+
+    let title = "";
+    let content = "";
+
+    if (type === "pin") {
+
+        title = "🔐 UPI PIN Safety";
+
+        content = `
+            <h3>Why UPI PIN Safety Matters</h3>
+
+            <p>
+                A UPI PIN is used to authorize payments.
+                Keeping it confidential helps protect your
+                bank account from unauthorized transactions.
+            </p>
+
+            <h3>⚠️ Important Safety Rules</h3>
+
+            <ul>
+                <li>Never share your UPI PIN with anyone.</li>
+                <li>Never share your OTP or banking password.</li>
+                <li>Do not enter your PIN to receive money.</li>
+                <li>Avoid entering your PIN on unknown applications.</li>
+            </ul>
+
+            <h3>🛡️ Protection</h3>
+
+            <p>
+                Use trusted payment applications and keep your
+                PIN private. Contact your bank if you notice
+                an unauthorized transaction.
+            </p>
+        `;
+    }
+
+    else if (type === "qr") {
+
+        title = "▣ QR Code Safety";
+
+        content = `
+            <h3>Safe QR Code Usage</h3>
+
+            <p>
+                QR codes can make digital payments easier,
+                but unknown or altered QR codes may lead to
+                unintended transactions.
+            </p>
+
+            <h3>⚠️ Warning Signs</h3>
+
+            <ul>
+                <li>QR codes received from unknown sources.</li>
+                <li>Unexpected requests to scan a QR code.</li>
+                <li>Receiver name does not match the intended person.</li>
+            </ul>
+
+            <h3>🛡️ Protection</h3>
+
+            <ul>
+                <li>Verify the receiver's name before paying.</li>
+                <li>Check the amount before confirming.</li>
+                <li>Do not scan suspicious QR codes.</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "link") {
+
+        title = "🔗 Link Safety";
+
+        content = `
+            <h3>Understanding Suspicious Links</h3>
+
+            <p>
+                Fraudsters may send fake links that look like
+                official websites to collect personal or
+                financial information.
+            </p>
+
+            <h3>⚠️ Warning Signs</h3>
+
+            <ul>
+                <li>Unknown links received through SMS or email.</li>
+                <li>Messages creating urgency or fear.</li>
+                <li>Websites asking for OTP, PIN or passwords.</li>
+            </ul>
+
+            <h3>🛡️ Protection</h3>
+
+            <ul>
+                <li>Avoid clicking unknown links.</li>
+                <li>Use official websites and applications.</li>
+                <li>Never enter banking details on suspicious websites.</li>
+            </ul>
+        `;
+    }
+
+    else if (type === "payment") {
+
+        title = "💳 Payment Verification";
+
+        content = `
+            <h3>Verify Before Paying</h3>
+
+            <p>
+                Checking transaction details before approving
+                a payment helps reduce the risk of accidental
+                or fraudulent transfers.
+            </p>
+
+            <h3>⚠️ Important Checks</h3>
+
+            <ul>
+                <li>Verify the receiver's name.</li>
+                <li>Check the payment amount carefully.</li>
+                <li>Review unexpected payment requests.</li>
+                <li>Do not approve transactions under pressure.</li>
+            </ul>
+
+            <h3>🛡️ Protection</h3>
+
+            <p>
+                Confirm every transaction carefully and
+                keep a record of successful payments.
+            </p>
+        `;
+    }
+
+    else if (type === "report") {
+
+        title = "📞 Fraud Reporting";
+
+        content = `
+            <h3>What to Do After Suspected Fraud</h3>
+
+            <p>
+                Quick reporting of suspected digital-payment
+                fraud can help the appropriate authorities
+                and bank take necessary action.
+            </p>
+
+            <h3>📋 Important Information</h3>
+
+            <ul>
+                <li>Keep the transaction ID or reference number.</li>
+                <li>Save screenshots of suspicious messages.</li>
+                <li>Keep relevant transaction details available.</li>
+                <li>Inform your bank through its official channels.</li>
+            </ul>
+
+            <h3>🛡️ Official Reporting</h3>
+
+            <p>
+                In India, suspected cyber financial fraud can
+                be reported through the National Cyber Crime
+                Helpline 1930 or the official cybercrime portal.
+            </p>
+        `;
+    }
+
+    const safetyInfo = document.getElementById("safety-info");
+
+    if (safetyInfo) {
+
+        safetyInfo.innerHTML = `
+            <div class="analysis-result-card">
+                <h2>${title}</h2>
+                ${content}
+            </div>
+        `;
+
+        safetyInfo.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+</script>
+</body>
+
+</html>

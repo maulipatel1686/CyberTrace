@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Fraud | CyberTrace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <span class="logo-icon">🛡</span>
+        <span>Cyber<span>Trace</span></span>
+    </div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/fraud">Fraud Types</a>
+        <a href="/laws">Cyber Laws</a>
+        <a href="/safety">Safety</a>
+    </nav>
+    <a href="/analyze" class="nav-button">Analyze Fraud</a>
+</header>
+<!-- Analyzer Preview -->
+    <section id="analyzer" class="section analyzer-section">
+<!-- QR CODE SECURITY SCANNER -->
+<section class="qr-scanner-section">
+
+    <div class="section-title">
+        <span>📷</span>
+        <h2>QR Code Security Scanner</h2>
+        <p>Upload a UPI QR code image for CyberTrace analysis</p>
+    </div>
+
+    <div class="qr-upload-card">
+
+        <div class="upload-icon">📱</div>
+
+        <h3>Upload QR Code</h3>
+
+        <p>
+            Select a QR code image from your computer.
+            CyberTrace will scan and analyze the QR information.
+        </p>
+
+        <label for="qrImage" class="upload-btn">
+            📁 Choose QR Image
+        </label>
+
+        <input
+            type="file"
+            id="qrImage"
+            accept="image/png, image/jpeg, image/jpg"
+            hidden
+        >
+
+        <div id="qrPreview" class="qr-preview">
+            <span>QR preview will appear here</span>
+        </div>
+
+        <button type="button" class="scan-qr-btn" onclick="previewQR()">
+            🔍 Scan QR Code
+        </button>
+
+        <div id="qrStatus" class="qr-status"></div>
+
+    </div>
+
+</section>
+        <div class="analyzer-container">
+
+            <div class="analyzer-text">
+                <span>FRAUD RISK ANALYZER</span>
+
+                <h2>
+                    Analyze a suspicious
+                    <strong>UPI incident.</strong>
+                </h2>
+
+                <p>
+                    Enter incident information and CyberTrace will evaluate
+                    selected risk indicators and provide security guidance.
+                </p>
+
+                <div class="check-list">
+                    <p>✓ Fraud category analysis</p>
+                    <p>✓ Suspicious activity indicators</p>
+                    <p>✓ Risk assessment</p>
+                    <p>✓ Safety recommendations</p>
+                </div>
+            </div>
+
+
+            <div class="analyzer-card">
+
+                <div class="analyzer-header">
+                    <div>
+                        <small>STEP 01</small>
+                        <h3>Incident Information</h3>
+                    </div>
+
+                    <span>🔐</span>
+                </div>
+
+                <label>Fraud Type</label>
+
+<select id="fraudType">
+    <option value="">Select fraud type</option>
+    <option value="Fake QR Code">Fake QR Code</option>
+    <option value="Fake Payment Request">Fake Payment Request</option>
+    <option value="Phishing Link">Phishing Link</option>
+    <option value="Fake Customer Care">Fake Customer Care</option>
+    <option value="Fake Cashback">Fake Cashback</option>
+</select>
+
+                <label>Was an unexpected payment request received?</label>
+
+                <select>
+                    <option>Select answer</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+
+                <label>Was sensitive information requested?</label>
+
+                <select>
+                    <option>Select answer</option>
+                    <option>Yes</option>
+                    <option>No</option>
+                </select>
+
+                <button class="analyze-btn" onclick="analyzeFraud()">
+                    Analyze Incident →
+                </button>
+
+          <div id="result"></div>  
+
+        </div>
+
+    </section>
+    <!-- REAL QR SCANNER -->
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+<script>
+const qrInput = document.getElementById("qrImage");
+const qrPreview = document.getElementById("qrPreview");
+const qrStatus = document.getElementById("qrStatus");
+
+qrInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+
+        qrPreview.innerHTML = `
+            <img src="${event.target.result}"
+                 id="qrImagePreview"
+                 style="max-width:280px; max-height:280px; border-radius:15px;">
+        `;
+
+        qrStatus.innerHTML =
+            "✅ QR image loaded. Click Scan QR Code.";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+
+
+
+   function previewQR() {
+
+    const image = document.getElementById("qrImagePreview");
+
+    if (!image) {
+        qrStatus.innerHTML =
+            "⚠️ Please choose a QR image first.";
+        return;
+    }
+
+    qrStatus.innerHTML = "🔍 Scanning QR Code...";
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+
+    context.drawImage(image, 0, 0);
+
+    const imageData = context.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    const code = jsQR(
+        imageData.data,
+        imageData.width,
+        imageData.height
+    );
+
+    if (!code) {
+        qrStatus.innerHTML = `
+            <div style="padding:20px;">
+                ❌ QR Code could not be detected.<br><br>
+                Please upload a clear QR code image.
+            </div>
+        `;
+        return;
+    }
+
+    const qrData = code.data;
+
+    let risk = "Caution - Verify Before Payment";
+    let riskColor = "#f59e0b";
+    let riskIcon = "🟠";
+
+    let receiverName = "Not detected";
+    let upiId = "Not detected";
+    let amount = "Not specified";
+
+    try {
+
+        const url = new URL(qrData);
+
+        const pa = url.searchParams.get("pa");
+        const pn = url.searchParams.get("pn");
+        const am = url.searchParams.get("am");
+
+        if (pa) {
+            upiId = pa;
+        }
+
+        if (pn) {
+            receiverName = decodeURIComponent(pn);
+        }
+
+        if (am) {
+            amount = "₹" + am;
+        }
+
+    } catch (error) {
+        // Normal QR text
+    }
+
+        /* RISK CHECK */
+
+    const lowerQR = qrData.toLowerCase();
+
+    if (
+        lowerQR.includes("upi://pay") &&
+        upiId !== "Not detected"
+    ) {
+
+        risk = "Caution - Verify Before Payment";
+        riskColor = "#f59e0b";
+        riskIcon = "🟠";
+
+    } else {
+
+        risk = "Suspicious QR";
+        riskColor = "#ef4444";
+        riskIcon = "🔴";
+
+    }
+
+    qrStatus.innerHTML = `
+        <div style="
+            margin-top:20px;
+            padding:25px;
+            border-radius:18px;
+            background:#07152f;
+            border:1px solid #00c6ff;
+            text-align:left;
+        ">
+
+            <h2 style="color:#00c6ff;">
+                🔎 QR Analysis Result
+            </h2>
+
+            <p>
+                <strong>QR Risk Assessment:</strong>
+                <span style="
+                    color:${riskColor};
+                    font-weight:700;
+                ">
+                    ${riskIcon} ${risk}
+                </span>
+            </p>
+
+            <p>
+                <strong>Receiver Name:</strong>
+                ${receiverName}
+            </p>
+
+            <p>
+                <strong>UPI ID:</strong>
+                ${upiId}
+            </p>
+
+            <p>
+                <strong>Amount:</strong>
+                ${amount}
+            </p>
+
+            <hr>
+
+            <h3>⚠️ Risk Assessment</h3>
+
+            <p>
+                Verify the receiver name and UPI ID before making
+                any payment.
+            </p>
+
+            <h3>🛡️ Payment Safety Check</h3>
+
+            <ul>
+                <li>Verify the receiver name before payment.</li>
+                <li>Check the UPI ID carefully.</li>
+                <li>Never enter your UPI PIN to receive money.</li>
+                <li>Do not pay if the receiver details look suspicious.</li>
+            </ul>
+
+            <h3>📋 Decoded Data</h3>
+
+            <p>
+                <span style="word-break:break-all;">
+                    ${qrData}
+                </span>
+            </p>
+
+        </div>
+    `;
+}
+
+
+</script>
+    </body>
+</html>
